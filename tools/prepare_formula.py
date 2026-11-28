@@ -10,6 +10,29 @@ TEST = '''  test do
 '''
 
 
+def inline_generated_alias_helpers(source):
+    """Keep cargo-dist's alias behavior without Homebrew-rejected single-use methods."""
+    target = re.search(r'^  def target_triple\n(.*?)^  end\n', source, re.M | re.S)
+    aliases = re.search(r'^  def install_binary_aliases!\n(.*?)^  end\n', source, re.M | re.S)
+    if target is None and aliases is None:
+        return source
+    expected_target = (
+        '    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"\n'
+        '    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"\n'
+        '\n'
+        '    "#{cpu}-#{os}"\n'
+    )
+    if (target is None or aliases is None or target.group(1) != expected_target
+            or source.count('    install_binary_aliases!\n') != 1
+            or aliases.group(1).count('BINARY_ALIASES[target_triple.to_sym]') != 1):
+        raise ValueError('Unexpected generated binary-alias helpers; review before publishing')
+    body = expected_target.replace('    "#{cpu}-#{os}"\n', '    target = "#{cpu}-#{os}"\n')
+    body += '\n' + aliases.group(1).replace('target_triple.to_sym', 'target.to_sym')
+    source = source[:aliases.start()] + source[aliases.end():]
+    source = source[:target.start()] + source[target.end():]
+    return source.replace('    install_binary_aliases!\n', body)
+
+
 def prepare(source, tag):
     if not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
         raise ValueError('A stable version tag is required')
@@ -26,7 +49,7 @@ def prepare(source, tag):
         if not source.endswith('end\n'):
             raise ValueError('Unexpected formula structure')
         source = source[:-4] + TEST + 'end\n'
-    return source
+    return inline_generated_alias_helpers(source)
 
 
 if __name__ == '__main__':

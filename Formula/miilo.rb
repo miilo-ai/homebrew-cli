@@ -3,22 +3,22 @@ class Miilo < Formula
   homepage "https://miilo.tech"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.5.0/miilo-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "b82675793d804b1150992cd305984dc9ae88005270546372864a4ae7f1af9cbe"
+      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.6.0/miilo-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "a3aacdb4302bfdd4a274eb8561d83b9f948c466b3b6de5ca3798f02bc8ea9339"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.5.0/miilo-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "f849684f50a2d459fc3f3387a298343a050bbe54dde423f0501302569be50486"
+      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.6.0/miilo-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "1a61841b2973978d3c50aa745aab031726bbd6c8333f70aa60a44c586bfc7109"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.5.0/miilo-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "41f00c3a412d62bdf6acb88356e500deacdbe5e642010fb93a9f6056dc5f4f5a"
+      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.6.0/miilo-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "36b62f77c53d6872a558206e22ff27bb719db277193302af4d8966918fa237b2"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.5.0/miilo-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "d27006ff20bdcc01cc09c0703eae6156d718ab62ac63036fb6f59fc715d47b0c"
+      url "https://github.com/miilo-ai/miilo-cli/releases/download/v0.6.0/miilo-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "891f41822c4b7002d198bc15d495f4965d97d91126b345d6c831628aeb70abf7"
     end
   end
   license "Apache-2.0"
